@@ -4,6 +4,13 @@ All notable changes to Devora are listed here, newest first. Each heading is a v
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). When you change something users can notice, add a line under an **Unreleased** heading at the top. At release time, rename it to the new version number (for example `## 1.10.1`).
 
+## 1.23.0
+
+### Changed
+
+- Switching between light and dark theme is now animated: the new theme grows out of the theme button as a circle. It also works from the command palette. Browsers without View Transitions, and visitors who prefer reduced motion, switch instantly as before.
+- The browser bar colour on phones now follows the theme in use, not only the device theme.
+
 ## 1.22.0
 
 ### Fixed

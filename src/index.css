@@ -184,6 +184,32 @@
   }
 }
 
+/* ---------- Theme switch ----------
+   ThemeProvider.toggleTheme uses View Transitions: the browser keeps a picture of the old page and
+   the new theme is revealed over it as a growing circle (the circle itself is animated from
+   JavaScript). The browser's default cross-fade is switched off here, and the new layer sits on top.
+   .theme-changing turns colour transitions off for the moment of the switch, so everything changes
+   together instead of some parts fading late. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+.theme-changing *,
+.theme-changing ::before,
+.theme-changing ::after {
+  transition: none !important;
+}
+
 /* ---------- 5. Scrollbars ----------
    Chrome, Edge and Safari use the ::-webkit-scrollbar parts, which allow a hover color and
    a smooth transition. Chrome ignores those parts when the standard scrollbar-color or
