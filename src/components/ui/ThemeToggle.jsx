@@ -8,7 +8,12 @@ export default function ThemeToggle() {
     const Icon = theme === 'dark' ? Sun : Moon
 
     return (
-        <IconButton label={`Switch to ${nextTheme} theme`} onClick={toggleTheme}>
+        <IconButton
+            label={`Switch to ${nextTheme} theme`}
+            data-theme-toggle=""
+            // passing the button lets the new theme grow out of it as a circle
+            onClick={(event) => toggleTheme(event.currentTarget)}
+        >
             <Icon size={18} aria-hidden="true" />
         </IconButton>
     )
